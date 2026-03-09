@@ -30,7 +30,7 @@ def log_event(payload: StudyEventCreate, db: Session = Depends(get_db)):
         activity_type=payload.activity_type,
         duration_minutes=payload.duration_minutes,
         score=payload.score,
-        metadata=payload.metadata,
+        event_metadata=payload.metadata,
     )
     db.add(event)
     db.commit()

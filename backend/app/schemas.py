@@ -32,7 +32,7 @@ class StudyEventOut(BaseModel):
     activity_type: str
     duration_minutes: float
     score: Optional[float]
-    metadata: Optional[Dict[str, Any]]
+    metadata: Optional[Dict[str, Any]] = Field(None, validation_alias="event_metadata")
 
     class Config:
         from_attributes = True

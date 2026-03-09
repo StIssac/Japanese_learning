@@ -30,7 +30,7 @@ class StudyEvent(Base):
     score = Column(Float, nullable=True)
 
     # arbitrary metadata per activity (e.g., deck name, article id, words learned)
-    metadata = Column(JSON, nullable=True)
+    event_metadata = Column("metadata", JSON, nullable=True)
 
     user = relationship("User", back_populates="events")
 
