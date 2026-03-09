@@ -90,19 +90,18 @@ def get_streak(db: Session = Depends(get_db)):
     )
     today = datetime.utcnow().date()
     streak = 0
-    for i, (date_val, total_minutes) in enumerate(rows):
+    prev = None
+    for date_val, total_minutes in rows:
         if total_minutes is None or total_minutes <= 0:
             continue
         day = date_val
-        if i == 0 and day in (today, today):
-            streak = 1
-            prev = day
-            continue
-        if i == 0 and day == today:
-            streak = 1
-            prev = day
-            continue
-        if (prev - day).days == 1:
+        if prev is None:
+            if day == today:
+                streak = 1
+                prev = day
+            else:
+                break
+        elif (prev - day).days == 1:
             streak += 1
             prev = day
         else:
